@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Blessed Counseling | Tanya Richardson, LMHC — Therapy in Florida</title>
+<meta name="description" content="Beyond Blessed Counseling with Tanya Richardson, LMHC — trauma-informed, faith-friendly therapy for women in Florida. Book a free discovery call.">
+<meta property="og:title" content="Beyond Blessed Counseling | Tanya Richardson, LMHC">
+<meta property="og:description" content="A quiet, judgment-free space to talk through anxiety, grief, burnout, and everything in between. Licensed in Florida.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#33402A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FBF8F2',
+          stone2: '#EFE9DD',
+          sage: '#8C9A7B',
+          sagedeep: '#5F6E4F',
+          forest: '#33402A',
+          olive: '#6B7156',
+          gold: '#C6A15B',
+          peach: '#E7B9A4',
+          charcoal: '#3A3830',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['Inter', 'sans-serif'],
+          label: ['Manrope', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth;}
+  body{background:#FBF8F2;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  .grain::before{
+    content:"";
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); animation:breathe 10s ease-in-out infinite;}
+  @keyframes breathe{0%,100%{transform:scale(1) translate(0,0);} 50%{transform:scale(1.12) translate(8px,-10px);}}
+  @media (prefers-reduced-motion: reduce){ .blob{animation:none;} }
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.16,.8,.3,1), transform .9s cubic-bezier(.16,.8,.3,1);}
+  .reveal.left{transform:translateX(-30px);}
+  .reveal.right{transform:translateX(30px);}
+  .reveal.in{opacity:1; transform:translate(0,0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1 !important; transform:none !important; transition:none !important;} }
+
+  .photo-frame{border-radius:44% 56% 62% 38% / 48% 42% 58% 52%; overflow:hidden;}
+  .photo-frame img{transition:transform 8s ease;}
+  .photo-frame:hover img{transform:scale(1.05);}
+  .photo-frame-2{border-radius:20px 120px 20px 120px; overflow:hidden;}
+
+  .btn-primary{background:linear-gradient(135deg,#33402A,#5F6E4F); box-shadow:0 14px 34px -12px rgba(51,64,42,.5);}
+  .btn-primary:hover{box-shadow:0 20px 44px -12px rgba(51,64,42,.62); transform:translateY(-2px);}
+  .underline-hover{position:relative;}
+  .underline-hover::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:#C6A15B; transition:width .35s ease;}
+  .underline-hover:hover::after{width:100%;}
+  :focus-visible{outline:2px solid #5F6E4F; outline-offset:3px; border-radius:4px;}
+
+  .card-hover{transition:transform .5s cubic-bezier(.16,.8,.3,1), box-shadow .5s ease;}
+  .card-hover:hover{transform:translateY(-8px); box-shadow:0 30px 60px -22px rgba(51,64,42,.32);}
+
+  .testi-track{scrollbar-width:thin; scrollbar-color:#C6A15B transparent;}
+  .testi-track::-webkit-scrollbar{height:6px;}
+  .testi-track::-webkit-scrollbar-thumb{background:#C6A15B; border-radius:10px;}
+
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.16,.8,.3,1), padding-top .4s ease;}
+  .faq-item.open .faq-a{max-height:220px; padding-top:14px;}
+  .faq-item.open .faq-plus{transform:rotate(135deg); background:#5F6E4F; color:#FBF8F2;}
+
+  header.scrolled{background:rgba(251,248,242,.86); backdrop-filter:blur(14px); box-shadow:0 8px 30px -18px rgba(51,64,42,.3);}
+</style>
+</head>
+<body class="grain text-charcoal font-sans antialiased overflow-x-hidden">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-forest focus:text-ivory focus:px-5 focus:py-3 focus:rounded-lg focus:z-[999] font-label text-sm">Skip to content</a>
+
+<!-- NAV -->
+<header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4">
+  <nav class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between" aria-label="Primary">
+    <a href="#main" class="font-serif text-xl sm:text-2xl text-forest">Beyond <em class="italic text-sagedeep not-italic font-serif italic">Blessed</em></a>
+    <div class="hidden lg:flex items-center gap-8 font-label text-sm font-semibold text-forest">
+      <a href="#about" class="underline-hover">About</a>
+      <a href="#who" class="underline-hover">Who It's For</a>
+      <a href="#how" class="underline-hover">How It Works</a>
+      <a href="#support" class="underline-hover">Support</a>
+      <a href="#testimonials" class="underline-hover">Stories</a>
+      <a href="#faq" class="underline-hover">FAQ</a>
+    </div>
+    <a href="#contact" class="btn-primary text-ivory font-label text-xs sm:text-sm font-semibold tracking-wide uppercase px-5 sm:px-7 py-3 rounded-full transition-all duration-300">Book a Call</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="main" class="relative min-h-screen flex items-center pt-32 pb-16 md:pt-24" aria-label="Introduction">
+  <div class="blob w-[420px] h-[420px] bg-sage/30 -top-24 -left-32" aria-hidden="true"></div>
+  <div class="blob w-[320px] h-[320px] bg-gold/20 bottom-0 right-0 translate-x-1/4" aria-hidden="true" style="animation-delay:2.5s;"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-stone2/40 via-ivory to-ivory -z-10" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-14 lg:gap-10 items-center">
+      <div class="order-2 lg:order-1 max-w-xl">
+        <div class="reveal in inline-flex items-center gap-2 bg-white/70 border border-forest/10 rounded-full px-4 py-2 mb-7 shadow-sm backdrop-blur-sm">
+          <i data-lucide="shield-check" class="w-4 h-4 text-sagedeep" aria-hidden="true"></i>
+          <span class="font-label text-[0.72rem] tracking-wider uppercase text-sagedeep font-semibold">Licensed Mental Health Counselor · Florida</span>
+        </div>
+        <h1 class="reveal in font-serif text-[2.5rem] sm:text-5xl lg:text-[3.4rem] leading-[1.12] text-forest font-medium">
+          Some seasons are heavier<br class="hidden sm:block"> than others.
+          <span class="italic text-sagedeep block sm:inline"> You don't have to carry this one alone.</span>
+        </h1>
+        <p class="reveal in mt-6 text-[1.05rem] leading-relaxed text-charcoal/70 font-light max-w-md">
+          I'm Tanya Richardson, a licensed therapist based in Florida. My practice is a quiet, unhurried space to talk through whatever you're holding — anxiety, grief, burnout, or something you haven't quite found the words for yet.
+        </p>
+        <div class="reveal in flex flex-col sm:flex-row gap-4 mt-9">
+          <a href="#contact" class="btn-primary text-ivory font-label text-sm font-semibold tracking-wide uppercase px-8 py-4 rounded-full text-center transition-all duration-300">Book a Discovery Call</a>
+          <a href="#about" class="underline-hover font-label text-sm font-semibold tracking-wide uppercase text-forest px-8 py-4 text-center inline-flex items-center justify-center gap-2">
+            Learn About Tanya <i data-lucide="arrow-down-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="reveal in flex items-center gap-6 mt-10 pt-8 border-t border-forest/10">
+          <div class="flex items-center gap-1 text-gold" aria-hidden="true">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <div class="font-label text-sm text-charcoal/60"><span class="text-forest font-semibold">5.0</span> rating · <span class="text-forest font-semibold">15</span> years in practice</div>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 relative">
+        <div class="relative max-w-sm mx-auto lg:max-w-none">
+          <div class="photo-frame reveal in shadow-[0_30px_70px_-25px_rgba(51,64,42,0.4)] aspect-[3/4]">
+            <img src="assets/tanya-headshot.jpg" alt="Tanya Richardson, LMHC, smiling warmly in her counseling office" class="w-full h-full object-cover" loading="eager" width="600" height="800">
+          </div>
+          <div class="reveal in absolute -left-6 bottom-10 sm:-left-10 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-4 flex items-center gap-3 border border-white/60">
+            <span class="font-serif text-2xl text-forest">5.0</span>
+            <div>
+              <div class="flex text-gold" aria-hidden="true"><i data-lucide="star" class="w-3 h-3 fill-current"></i><i data-lucide="star" class="w-3 h-3 fill-current"></i><i data-lucide="star" class="w-3 h-3 fill-current"></i><i data-lucide="star" class="w-3 h-3 fill-current"></i><i data-lucide="star" class="w-3 h-3 fill-current"></i></div>
+              <span class="font-label text-[0.65rem] text-charcoal/50 uppercase tracking-wide">Client rating</span>
+            </div>
+          </div>
+          <div class="reveal in absolute -right-4 top-8 sm:-right-10 max-w-[210px] bg-white/90 backdrop-blur-md rounded-2xl shadow-xl p-5 border border-white/60 hidden sm:block">
+            <p class="font-serif italic text-[0.95rem] text-forest leading-snug">"I finally found a therapist who truly listened."</p>
+            <span class="font-label text-[0.65rem] text-charcoal/50 uppercase tracking-wide mt-2 block">— R. Adeyemi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 md:py-32 bg-white/60">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-14 lg:gap-20 items-center">
+      <div class="reveal left relative max-w-sm mx-auto lg:max-w-none">
+        <div class="photo-frame-2 shadow-[0_25px_60px_-20px_rgba(51,64,42,0.35)] aspect-[3/4]">
+          <img src="assets/tanya-fulllength.jpg" alt="Tanya Richardson, LMHC, standing in her office" class="w-full h-full object-cover" loading="lazy" width="600" height="900">
+        </div>
+        <div class="absolute -top-6 -right-4 sm:-right-8 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-4 border border-white/60">
+          <div class="font-serif text-xl text-forest">LMHC</div>
+          <span class="font-label text-[0.62rem] text-charcoal/50 uppercase tracking-wide">Licensed Mental<br>Health Counselor</span>
+        </div>
+      </div>
+      <div class="reveal right">
+        <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2"><span class="w-6 h-px bg-gold inline-block"></span>Meet Tanya</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.7rem] text-forest mt-4 leading-tight">A therapist who leads with warmth, not a checklist.</h2>
+        <p class="mt-6 text-charcoal/70 font-light leading-relaxed">Tanya Richardson, LMHC, founded Beyond Blessed Counseling on a simple belief: healing happens fastest in a room where you feel genuinely seen. Her approach blends clinical training with real warmth — no clinical distance, no performative empathy.</p>
+        <p class="mt-4 text-charcoal/70 font-light leading-relaxed">Fifteen years of practice have shaped her specialty: helping women who look fine on the outside and are quietly unraveling on the inside find their footing again — with faith welcomed in the room if it's part of your story.</p>
+        <div class="flex flex-wrap gap-2 mt-7" aria-label="Areas of specialty">
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Individual Counseling</span>
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Marriage Counseling</span>
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Group Therapy</span>
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Christian Counseling</span>
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Schema Therapy</span>
+          <span class="font-label text-xs bg-sage/15 text-sagedeep px-4 py-2 rounded-full">Trauma Recovery</span>
+        </div>
+        <div class="grid grid-cols-3 gap-6 mt-9 pt-8 border-t border-forest/10">
+          <div><h3 class="font-serif text-3xl text-sagedeep">15+</h3><span class="font-label text-[0.68rem] uppercase tracking-wide text-charcoal/50">Years Experience</span></div>
+          <div><h3 class="font-serif text-3xl text-sagedeep">90%</h3><span class="font-label text-[0.68rem] uppercase tracking-wide text-charcoal/50">Success Rate</span></div>
+          <div><h3 class="font-serif text-3xl text-sagedeep">2</h3><span class="font-label text-[0.68rem] uppercase tracking-wide text-charcoal/50">Session Formats</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section id="who" class="py-24 md:py-32">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2 justify-center"><span class="w-6 h-px bg-gold inline-block"></span>Who This Is For</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-forest mt-4">If any of this sounds familiar,<br>you're in the right place.</h2>
+    </div>
+    <div class="space-y-3">
+      <div class="reveal flex items-start gap-4 bg-white/70 rounded-2xl p-6 sm:p-7 border border-forest/5">
+        <i data-lucide="feather" class="w-5 h-5 text-gold mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <p class="text-charcoal/75 font-light leading-relaxed">You keep everyone else together, and almost no one thinks to ask how <em class="text-forest not-italic font-medium">you're</em> doing.</p>
+      </div>
+      <div class="reveal flex items-start gap-4 bg-white/70 rounded-2xl p-6 sm:p-7 border border-forest/5">
+        <i data-lucide="feather" class="w-5 h-5 text-gold mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <p class="text-charcoal/75 font-light leading-relaxed">The anxiety shows up right when things are finally supposed to feel calm.</p>
+      </div>
+      <div class="reveal flex items-start gap-4 bg-white/70 rounded-2xl p-6 sm:p-7 border border-forest/5">
+        <i data-lucide="feather" class="w-5 h-5 text-gold mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <p class="text-charcoal/75 font-light leading-relaxed">You're grieving something people expected you to be "over" by now.</p>
+      </div>
+      <div class="reveal flex items-start gap-4 bg-white/70 rounded-2xl p-6 sm:p-7 border border-forest/5">
+        <i data-lucide="feather" class="w-5 h-5 text-gold mt-1 flex-shrink-0" aria-hidden="true"></i>
+        <p class="text-charcoal/75 font-light leading-relaxed">You've gotten very good at hiding how burnt out you actually are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THERAPY WORKS -->
+<section id="how" class="py-24 md:py-32 bg-forest text-ivory relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+    <div class="text-center max-w-xl mx-auto mb-16 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-gold font-semibold inline-flex items-center gap-2 justify-center"><span class="w-6 h-px bg-gold inline-block"></span>How Therapy Works</span>
+      <h2 class="font-serif text-3xl sm:text-4xl mt-4">Nothing here happens on a rigid script.</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="reveal">
+        <span class="font-serif text-5xl text-gold/60">01</span>
+        <h3 class="font-serif text-xl mt-3 mb-2">A conversation, no pressure</h3>
+        <p class="text-ivory/70 font-light text-sm leading-relaxed">A free 15-minute call to talk through what's going on and see if working together feels right — for both of us.</p>
+      </div>
+      <div class="reveal">
+        <span class="font-serif text-5xl text-gold/60">02</span>
+        <h3 class="font-serif text-xl mt-3 mb-2">Finding your footing</h3>
+        <p class="text-ivory/70 font-light text-sm leading-relaxed">Early sessions focus on understanding your story and what's actually weighing on you, at a pace that feels safe.</p>
+      </div>
+      <div class="reveal">
+        <span class="font-serif text-5xl text-gold/60">03</span>
+        <h3 class="font-serif text-xl mt-3 mb-2">Doing the deeper work</h3>
+        <p class="text-ivory/70 font-light text-sm leading-relaxed">Together we build tools you'll actually use — revisiting goals regularly so the work keeps meeting you where you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS OF SUPPORT -->
+<section id="support" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="max-w-xl mb-16 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2"><span class="w-6 h-px bg-gold inline-block"></span>Areas of Support</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-forest mt-4">Therapy built around where you actually are.</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="wind" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Anxiety &amp; Overwhelm</h3>
+        <p class="text-sm text-charcoal/60 font-light">One-on-one sessions rooted in compassion, where anxiety finally has somewhere to go.</p>
+      </div>
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="heart-handshake" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Faith-Integrated Sessions</h3>
+        <p class="text-sm text-charcoal/60 font-light">For clients who want their healing and their faith at the same table — no separation required.</p>
+      </div>
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="shield" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Trauma Recovery</h3>
+        <p class="text-sm text-charcoal/60 font-light">A gentle, paced approach to processing what happened, without forcing the story before you're ready.</p>
+      </div>
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="compass" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Life Transitions</h3>
+        <p class="text-sm text-charcoal/60 font-light">Support through the seasons that reshape you — motherhood, career shifts, divorce, relocation.</p>
+      </div>
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="battery-low" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Burnout &amp; Overwhelm</h3>
+        <p class="text-sm text-charcoal/60 font-light">For the woman who gives everyone her softest self and has nothing left by the end of the day.</p>
+      </div>
+      <div class="card-hover reveal bg-white rounded-[28px] p-8 shadow-[0_12px_40px_-24px_rgba(51,64,42,0.25)]">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sage to-sagedeep flex items-center justify-center mb-5"><i data-lucide="video" class="w-5 h-5 text-ivory" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-xl text-forest mb-2">Virtual Sessions</h3>
+        <p class="text-sm text-charcoal/60 font-light">Secure telehealth across Florida — the same care, from wherever you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CLIENTS TRUST TANYA -->
+<section class="py-24 md:py-32 bg-white/60">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="max-w-xl mb-14 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2"><span class="w-6 h-px bg-gold inline-block"></span>Why Clients Trust Tanya</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-forest mt-4">Care that feels like relief, not another obligation.</h2>
+    </div>
+    <div class="divide-y divide-forest/10 border-t border-b border-forest/10">
+      <div class="reveal flex items-center gap-6 py-7">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0"><i data-lucide="badge-check" class="w-5 h-5 text-gold" aria-hidden="true"></i></div>
+        <div><h3 class="font-serif text-lg text-forest">Licensed &amp; Experienced</h3><p class="text-sm text-charcoal/60 font-light mt-1">Fifteen years as a Licensed Mental Health Counselor in Florida.</p></div>
+      </div>
+      <div class="reveal flex items-center gap-6 py-7">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0"><i data-lucide="lock" class="w-5 h-5 text-gold" aria-hidden="true"></i></div>
+        <div><h3 class="font-serif text-lg text-forest">Confidential &amp; Private</h3><p class="text-sm text-charcoal/60 font-light mt-1">Whatever you bring into the room stays exactly there.</p></div>
+      </div>
+      <div class="reveal flex items-center gap-6 py-7">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0"><i data-lucide="brain" class="w-5 h-5 text-gold" aria-hidden="true"></i></div>
+        <div><h3 class="font-serif text-lg text-forest">Evidence-Based Approach</h3><p class="text-sm text-charcoal/60 font-light mt-1">Schema therapy, trauma-informed care, and inner-child work, applied with real warmth.</p></div>
+      </div>
+      <div class="reveal flex items-center gap-6 py-7">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0"><i data-lucide="video" class="w-5 h-5 text-gold" aria-hidden="true"></i></div>
+        <div><h3 class="font-serif text-lg text-forest">In-Person &amp; Telehealth</h3><p class="text-sm text-charcoal/60 font-light mt-1">Meet in the office or from home — whichever feels right for you.</p></div>
+      </div>
+      <div class="reveal flex items-center gap-6 py-7">
+        <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0"><i data-lucide="hand-heart" class="w-5 h-5 text-gold" aria-hidden="true"></i></div>
+        <div><h3 class="font-serif text-lg text-forest">Faith Welcomed, Never Required</h3><p class="text-sm text-charcoal/60 font-light mt-1">If faith is part of your story, it has a seat at the table. If it isn't, that's respected too.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-24 md:py-32 bg-forest text-ivory">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="text-center max-w-xl mx-auto mb-14 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-gold font-semibold inline-flex items-center gap-2 justify-center"><span class="w-6 h-px bg-gold inline-block"></span>Client Stories</span>
+      <h2 class="font-serif text-3xl sm:text-4xl mt-4">Real women. Real relief.</h2>
+    </div>
+    <div class="testi-track flex gap-6 overflow-x-auto pb-4" style="scroll-snap-type:x mandatory;">
+      <div class="reveal flex-shrink-0 w-[320px] sm:w-[360px] bg-white/[0.06] border border-white/10 rounded-[24px] p-8 backdrop-blur-sm" style="scroll-snap-align:start;">
+        <span class="font-serif text-5xl text-gold leading-none block mb-3">"</span>
+        <p class="text-ivory/85 font-light text-sm leading-relaxed mb-6">I finally found a therapist who truly listened. Every session helped me grow.</p>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage to-gold flex items-center justify-center font-serif text-forest font-semibold">R</div><div><strong class="block text-sm">R. Adeyemi</strong><span class="text-xs text-ivory/50">Client since 2023</span></div></div>
+      </div>
+      <div class="reveal flex-shrink-0 w-[320px] sm:w-[360px] bg-white/[0.06] border border-white/10 rounded-[24px] p-8 backdrop-blur-sm" style="scroll-snap-align:start;">
+        <span class="font-serif text-5xl text-gold leading-none block mb-3">"</span>
+        <p class="text-ivory/85 font-light text-sm leading-relaxed mb-6">The environment was warm, safe, and completely judgment-free.</p>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage to-gold flex items-center justify-center font-serif text-forest font-semibold">M</div><div><strong class="block text-sm">M. Ellison</strong><span class="text-xs text-ivory/50">Client since 2022</span></div></div>
+      </div>
+      <div class="reveal flex-shrink-0 w-[320px] sm:w-[360px] bg-white/[0.06] border border-white/10 rounded-[24px] p-8 backdrop-blur-sm" style="scroll-snap-align:start;">
+        <span class="font-serif text-5xl text-gold leading-none block mb-3">"</span>
+        <p class="text-ivory/85 font-light text-sm leading-relaxed mb-6">The best investment I've ever made in my mental health.</p>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage to-gold flex items-center justify-center font-serif text-forest font-semibold">K</div><div><strong class="block text-sm">K. Torres</strong><span class="text-xs text-ivory/50">Client since 2024</span></div></div>
+      </div>
+      <div class="reveal flex-shrink-0 w-[320px] sm:w-[360px] bg-white/[0.06] border border-white/10 rounded-[24px] p-8 backdrop-blur-sm" style="scroll-snap-align:start;">
+        <span class="font-serif text-5xl text-gold leading-none block mb-3">"</span>
+        <p class="text-ivory/85 font-light text-sm leading-relaxed mb-6">She created a space where my faith and my healing weren't in competition.</p>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage to-gold flex items-center justify-center font-serif text-forest font-semibold">D</div><div><strong class="block text-sm">D. Whitfield</strong><span class="text-xs text-ivory/50">Client since 2021</span></div></div>
+      </div>
+      <div class="reveal flex-shrink-0 w-[320px] sm:w-[360px] bg-white/[0.06] border border-white/10 rounded-[24px] p-8 backdrop-blur-sm" style="scroll-snap-align:start;">
+        <span class="font-serif text-5xl text-gold leading-none block mb-3">"</span>
+        <p class="text-ivory/85 font-light text-sm leading-relaxed mb-6">After years of burnout, I finally have language for what I was feeling.</p>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-sage to-gold flex items-center justify-center font-serif text-forest font-semibold">S</div><div><strong class="block text-sm">S. Okafor</strong><span class="text-xs text-ivory/50">Client since 2024</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING PROCESS -->
+<section class="py-24 md:py-32">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="text-center max-w-xl mx-auto mb-16 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2 justify-center"><span class="w-6 h-px bg-gold inline-block"></span>Getting Started</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-forest mt-4">Three simple steps to your first session.</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+      <div class="reveal">
+        <div class="w-14 h-14 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-4"><i data-lucide="phone" class="w-5 h-5 text-sagedeep" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-lg text-forest mb-2">1. Reach Out</h3>
+        <p class="text-sm text-charcoal/60 font-light">Call, email, or book directly online — whatever's easiest for you.</p>
+      </div>
+      <div class="reveal">
+        <div class="w-14 h-14 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-4"><i data-lucide="calendar-check" class="w-5 h-5 text-sagedeep" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-lg text-forest mb-2">2. Free 15-Minute Call</h3>
+        <p class="text-sm text-charcoal/60 font-light">A relaxed conversation to see if working together feels like a good fit.</p>
+      </div>
+      <div class="reveal">
+        <div class="w-14 h-14 mx-auto rounded-full bg-sage/15 flex items-center justify-center mb-4"><i data-lucide="sprout" class="w-5 h-5 text-sagedeep" aria-hidden="true"></i></div>
+        <h3 class="font-serif text-lg text-forest mb-2">3. Your First Session</h3>
+        <p class="text-sm text-charcoal/60 font-light">In-person in Florida or virtual — begin at whatever pace feels right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 md:py-32 bg-white/60">
+  <div class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="text-center mb-14 reveal in">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold inline-flex items-center gap-2 justify-center"><span class="w-6 h-px bg-gold inline-block"></span>Questions, Answered</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-forest mt-4">Before you book, a few things to know.</h2>
+    </div>
+    <div id="faqList" class="space-y-0">
+      <div class="faq-item reveal border-t border-forest/10 py-6">
+        <button class="faq-q w-full flex items-center justify-between text-left font-serif text-lg text-forest" aria-expanded="false" aria-controls="faq-a-1">
+          <span>Do you accept insurance?</span>
+          <span class="faq-plus w-8 h-8 rounded-full border border-sagedeep text-sagedeep flex items-center justify-center flex-shrink-0 ml-4 transition-transform duration-300">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-1"><p class="text-sm text-charcoal/60 font-light">Beyond Blessed Counseling is private-pay and can provide a superbill for out-of-network reimbursement, depending on your plan.</p></div>
+      </div>
+      <div class="faq-item reveal border-t border-forest/10 py-6">
+        <button class="faq-q w-full flex items-center justify-between text-left font-serif text-lg text-forest" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Are sessions available virtually?</span>
+          <span class="faq-plus w-8 h-8 rounded-full border border-sagedeep text-sagedeep flex items-center justify-center flex-shrink-0 ml-4 transition-transform duration-300">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-2"><p class="text-sm text-charcoal/60 font-light">Yes — all sessions are offered in-person or via secure telehealth for clients located in Florida.</p></div>
+      </div>
+      <div class="faq-item reveal border-t border-forest/10 py-6">
+        <button class="faq-q w-full flex items-center justify-between text-left font-serif text-lg text-forest" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Do I need to be religious to work with Tanya?</span>
+          <span class="faq-plus w-8 h-8 rounded-full border border-sagedeep text-sagedeep flex items-center justify-center flex-shrink-0 ml-4 transition-transform duration-300">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-3"><p class="text-sm text-charcoal/60 font-light">Not at all. Faith is welcomed if it's part of your story, but it's never a requirement for the work we do together.</p></div>
+      </div>
+      <div class="faq-item reveal border-t border-forest/10 py-6">
+        <button class="faq-q w-full flex items-center justify-between text-left font-serif text-lg text-forest" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How long is a typical course of therapy?</span>
+          <span class="faq-plus w-8 h-8 rounded-full border border-sagedeep text-sagedeep flex items-center justify-center flex-shrink-0 ml-4 transition-transform duration-300">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-4"><p class="text-sm text-charcoal/60 font-light">Every journey is different — some clients meet for a few months around a specific season, others for a year or more.</p></div>
+      </div>
+      <div class="faq-item reveal border-t border-b border-forest/10 py-6">
+        <button class="faq-q w-full flex items-center justify-between text-left font-serif text-lg text-forest" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What happens in the first session?</span>
+          <span class="faq-plus w-8 h-8 rounded-full border border-sagedeep text-sagedeep flex items-center justify-center flex-shrink-0 ml-4 transition-transform duration-300">+</span>
+        </button>
+        <div class="faq-a" id="faq-a-5"><p class="text-sm text-charcoal/60 font-light">A relaxed conversation about what's bringing you in and what you're hoping will feel different — no pressure, just a starting point.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" class="py-10">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="reveal in relative rounded-[48px] overflow-hidden text-center py-20 px-8 sm:px-16" style="background:linear-gradient(160deg,#DCE3CC,#C9D4B4 45%,#A9B98E 100%);">
+      <span class="font-label text-[0.72rem] tracking-widest uppercase text-sagedeep font-semibold">Ready When You Are</span>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest mt-4 max-w-2xl mx-auto leading-tight">Your healing journey can begin today.</h2>
+      <p class="mt-5 max-w-md mx-auto text-forest/70 font-light">Book a free 15-minute consultation and see if Beyond Blessed Counseling feels like the right fit — no pressure, just a conversation.</p>
+      <a href="https://bblessedcc.clientsecure.me" class="inline-block mt-9 bg-forest text-ivory font-label text-sm font-semibold tracking-wide uppercase px-9 py-4 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl">Schedule Your Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-forest text-ivory pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/10">
+      <div>
+        <a href="#main" class="font-serif text-2xl">Beyond Blessed</a>
+        <p class="text-ivory/60 font-light text-sm mt-4 max-w-xs">Trauma-informed, faith-friendly therapy for women ready to breathe again. Serving clients across Florida.</p>
+      </div>
+      <div>
+        <h4 class="font-label text-xs uppercase tracking-widest text-gold mb-5">Explore</h4>
+        <ul class="space-y-3 text-sm font-light text-ivory/70">
+          <li><a href="#about" class="hover:text-ivory">About Tanya</a></li>
+          <li><a href="#support" class="hover:text-ivory">Areas of Support</a></li>
+          <li><a href="#testimonials" class="hover:text-ivory">Client Stories</a></li>
+          <li><a href="#faq" class="hover:text-ivory">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label text-xs uppercase tracking-widest text-gold mb-5">Contact</h4>
+        <ul class="space-y-3 text-sm font-light text-ivory/70">
+          <li>813-330-0423</li>
+          <li>info@bblessedcc.com</li>
+          <li>Licensed in Florida</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label text-xs uppercase tracking-widest text-gold mb-5">Follow</h4>
+        <div class="flex gap-3">
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center hover:bg-gold hover:text-forest hover:border-gold transition-colors"><i data-lucide="linkedin" class="w-4 h-4" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center hover:bg-gold hover:text-forest hover:border-gold transition-colors"><i data-lucide="facebook" class="w-4 h-4" aria-hidden="true"></i></a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center hover:bg-gold hover:text-forest hover:border-gold transition-colors"><i data-lucide="youtube" class="w-4 h-4" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 text-xs text-ivory/50">
+      <span>© 2026 Beyond Blessed Counseling · Tanya Richardson, LMHC</span>
+      <span>Privacy Policy</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if(reduceMotion){
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if(!wasOpen){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+</script>
+
+</body>
+</html>
